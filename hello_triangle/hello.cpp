@@ -69,7 +69,7 @@ ERROR_IMAD init_shaders(unsigned int* result_shprogram){
     "#version 460 core\n"
     "out vec4 FragColor;\n"
     "void main(){\n"
-        "FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);\n"
+        "FragColor = vec4(0.1f, 0.1f, 0.8f, 1.0f);\n"
     "}";
 
     unsigned int vertexShader = glCreateShader(GL_VERTEX_SHADER);
@@ -152,7 +152,9 @@ int main(){
         std::cout << "shader program linking wasn't successful" << std::endl;
         return 1;
     }
-
+    
+    glUseProgram(shprogram);
+    
     /// Créer le buffer qu'on va utiliser comme data store pour les vertices
     unsigned int VBO;
     glGenBuffers(1, &VBO);
@@ -164,7 +166,9 @@ int main(){
     glGenVertexArrays(1, &VAO);
     glBindVertexArray(VAO); 
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3*sizeof(float), (void*)0);
+    glBindVertexArray(VAO);
     glEnableVertexAttribArray(0);
+    
 
     while(!glfwWindowShouldClose(window)){
         //First check for inputs
@@ -173,8 +177,6 @@ int main(){
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
         
-        glUseProgram(shprogram);
-        glBindVertexArray(VAO);
         glDrawArrays(GL_TRIANGLES, 0, 3);
 
         //Then check the event queue and call associated callbacks, then swap buffers
