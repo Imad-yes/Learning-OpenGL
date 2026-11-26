@@ -8,7 +8,8 @@ include/ directory contains necessary header files.
 The executable source files are organized this way:
 There is one folder per executable program:
 - hello_triangle/
-- 
+- hello_rectangle/
+- exo_2_triangles/
 
 Inside each of these folder is a makefile that compiles the C source file using the dependencies from
 include/ and the root directory.
