@@ -4,8 +4,15 @@ the tutorial from learnopengl.com
 I use the GLAD function loader
 
 include/ directory contains necessary header files.
-hello_triangle/ contains the two required source/library files: hello.cpp and glad.c as well
-as the Makefile. 
-Run the command >>make inside hello_triangle to compile the code. And run the ./main file to execute
-the program.
+
+The executable source files are organized this way:
+There is one folder per executable program:
+- hello_triangle/
+- 
+
+Inside each of these folder is a makefile that compiles the C source file using the dependencies from
+include/ and the root directory.
+
+Run ./main from the container directory of the desired program to execute it.
+
 
